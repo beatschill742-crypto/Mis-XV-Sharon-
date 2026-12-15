@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎫 Pase Oficial QR • Mis XV Años Sharon Alcantara Sánchez</title>
+
+    <!-- Metadatos Open Graph para vista previa en WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://beatschill742-crypto.github.io/Mis-XV-Sharon-/creadorpases.html">
+    <meta property="og:title" content="🎫 Pase Oficial QR • Mis XV Años Sharon ✦">
+    <meta property="og:description" content="Pase de acceso digital • Gala Charra • Sábado 27 de Febrero de 2027 • Salón Fortaleza.">
+    <meta property="og:image" content="https://placehold.co/1200x630/4A040C/FFE8A3.png?text=%E2%9C%A6+Pase+Oficial+QR+%E2%80%A2+Sharon+XV+%E2%9C%A6">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Google Fonts: Alex Brush, Cinzel, Cormorant Garamond y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Generador y Lector de Códigos QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                        script: ['Alex Brush', 'cursive'],
+                    },
+                    colors: {
+                        carmesi: {
+                            500: '#DC2638',
+                            600: '#B91527',
+                            700: '#8E0B1C',
+                            800: '#640612',
+                            900: '#3E030B',
+                            950: '#210105',
+                        },
+                        oro: {
+                            100: '#FFFDF2',
+                            200: '#FFEAA8',
+                            300: '#F3D27A',
+                            400: '#D4AF37',
+                            500: '#B38A1E',
+                        }
+                    },
+                    keyframes: {
+                        floatRegal: {
+                            '0%, 100%': { transform: 'translate3d(0, 0px, 0)' },
+                            '50%': { transform: 'translate3d(0, -7px, 0)' },
+                        },
+                        swayBanner: {
+                            '0%, 100%': { transform: 'rotate(-1.2deg)' },
+                            '50%': { transform: 'rotate(1.2deg)' },
+                        },
+                        revealPop: {
+                            '0%': { opacity: '0', transform: 'scale(0.94) translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'float-regal': 'floatRegal 4.4s ease-in-out infinite',
+                        'sway-banner': 'swayBanner 4.8s ease-in-out infinite',
+                        'reveal-pop': 'revealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* =====================================================================
+           PALETA GALA CHARRA: TERCIOPELO CARMESÍ, BLANCO PURO Y ORO 24K
+           (100% CONTRASTE LUMINOSO — CERO LETRAS NEGRAS SOBRE FONDOS ROJOS)
+           ===================================================================== */
+        html, body {
+            background-color: #240106;
+            color: #FFFFFF;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(200, 22, 45, 0.42) 0%, transparent 45%),
+                radial-gradient(circle at 84% 26%, rgba(243, 210, 122, 0.16) 0%, transparent 44%),
+                linear-gradient(180deg, #210105 0%, #4A050F 42%, #5D0714 72%, #240106 100%);
+            background-attachment: fixed;
+        }
+
+        /* Tarjeta Imperial de Terciopelo Carmesí con Doble Marco de Oro Charro */
+        .charra-velvet-card {
+            position: relative;
+            background-color: #3D030B;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(210, 26, 48, 0.44) 0%, transparent 60%),
+                linear-gradient(168deg, rgba(112, 9, 24, 0.96) 0%, rgba(64, 4, 13, 0.98) 56%, rgba(34, 1, 7, 0.99) 100%);
+            border: 2px solid #F3D27A;
+            color: #FFFFFF;
+            box-shadow:
+                0 22px 50px rgba(10, 0, 2, 0.72),
+                0 0 0 1px rgba(255, 255, 255, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.30),
+                inset 0 0 34px rgba(18, 0, 4, 0.52);
+        }
+
+        .charra-velvet-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 22px;
+            border: 1px dashed rgba(255, 234, 168, 0.50);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Sub-panel interior rubí oscuro con texto blanco luminoso */
+        .velvet-subpanel {
+            background: linear-gradient(180deg, rgba(32, 1, 6, 0.82) 0%, rgba(18, 0, 4, 0.92) 100%);
+            border: 1.5px solid rgba(243, 210, 122, 0.68);
+            color: #FFFFFF;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Caligrafía Blanca Pura con Resplandor Dorado */
+        .white-gold-script {
+            color: #FFFFFF !important;
+            text-shadow:
+                0 2px 6px rgba(14, 0, 3, 0.95),
+                0 6px 20px rgba(14, 0, 3, 0.85),
+                0 0 26px rgba(243, 210, 122, 0.50);
+        }
+
+        /* Insignia Real con letras blancas nítidas */
+        .charra-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.36rem 1.05rem;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #B91527 0%, #6E0714 100%);
+            border: 1.5px solid #FFEAA8;
+            color: #FFFFFF !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+        }
+
+        /* Barrido de luz dorada en botones */
+        .gold-sweep {
+            position: relative;
+            overflow: hidden;
+        }
+        .gold-sweep::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 250, 225, 0.55), transparent);
+            transform: translateX(-170%) skewX(-22deg);
+            animation: sweepGold 4.0s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes sweepGold {
+            0% { transform: translateX(-170%) skewX(-22deg); }
+            42%, 100% { transform: translateX(370%) skewX(-22deg); }
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen overflow-x-hidden selection:bg-oro-300 selection:text-carmesi-950">
+
+    <!-- Definiciones Vectoriales Compartidas (Sin display:none para máxima compatibilidad en Safari/iOS) -->
+    <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden; pointer-events:none;" aria-hidden="true">
+        <defs>
+            <linearGradient id="gold24k" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFDF2"/>
+                <stop offset="30%" stop-color="#FFEAA8"/>
+                <stop offset="65%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#9A7414"/>
+            </linearGradient>
+            <radialGradient id="redVelvetRose" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FF4D5E"/>
+                <stop offset="48%" stop-color="#DC2638"/>
+                <stop offset="85%" stop-color="#8E0B1C"/>
+                <stop offset="100%" stop-color="#52040E"/>
+            </radialGradient>
+            <g id="charra-rose">
+                <circle cx="0" cy="0" r="15" fill="url(#redVelvetRose)" stroke="#FFEAA8" stroke-width="0.9"/>
+                <path d="M-10 -4 C-5 -13, 7 -13, 11 -3 C14 5, 6 13, -3 11 C-11 10, -14 2, -10 -4 Z" fill="#E11D38" stroke="#FFF5F5" stroke-width="0.6" stroke-opacity="0.65"/>
+                <path d="M-6 -2 C-2 -8, 5 -7, 7 -1 C8 4, 2 8, -3 6 C-7 4, -8 1, -6 -2 Z" fill="#FB7185"/>
+                <circle cx="0" cy="0" r="2.3" fill="#FFFDF2"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Lienzo Canvas 60FPS: Pétalos de Rosa Roja y Polvo de Oro Charro -->
+    <canvas id="petals-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+    <!-- Marco Lateral de Filigrana Dorada -->
+    <div class="fixed inset-2.5 sm:inset-4 border border-oro-300/35 rounded-[28px] pointer-events-none z-[2]"></div>
+
+    <!-- Notificación Toast Flotante (Sin alert()) -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+        <div class="bg-[#2B0207]/95 border-2 border-oro-300 text-white px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-semibold backdrop-blur-md">
+            <span>🌹</span>
+            <span id="toast-msg" class="text-white">Listo</span>
+        </div>
+    </div>
+
+    <!-- Banderines Superiores de Papel Picado de Gala -->
+    <div class="relative z-10 max-w-2xl mx-auto pt-2 px-3 pointer-events-none select-none overflow-hidden">
+        <div class="origin-top animate-sway-banner">
+            <svg viewBox="0 0 600 64" class="w-full h-auto drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]">
+                <path d="M0 8 Q 300 22 600 8" fill="none" stroke="#F3D27A" stroke-width="2"/>
+                <g transform="translate(26, 10)">
+                    <path d="M0 0 H96 V40 L80 30 L64 40 L48 30 L32 40 L16 30 L0 40 Z" fill="#FFFDF7" stroke="#F3D27A" stroke-width="1.3"/>
+                    <text x="48" y="22" text-anchor="middle" font-family="'Cinzel', serif" font-weight="800" font-size="10" fill="#B91527">XV</text>
+                </g>
+                <g transform="translate(142, 13)">
+                    <path d="M0 0 H96 V40 L80 30 L64 40 L48 30 L32 40 L16 30 L0 40 Z" fill="#DC2638" stroke="#FFEAA8" stroke-width="1.3"/>
+                    <text x="48" y="22" text-anchor="middle" font-family="'Cinzel', serif" font-weight="800" font-size="11" fill="#FFFFFF">✦</text>
+                </g>
+                <g transform="translate(256, 14)">
+                    <path d="M0 0 H88 V40 L73 30 L58 40 L44 30 L29 40 L14 30 L0 40 Z" fill="#D4AF37" stroke="#FFFDF7" stroke-width="1.3"/>
+                    <text x="44" y="23" text-anchor="middle" font-family="'Alex Brush', cursive" font-size="22" fill="#FFFFFF">S</text>
+                </g>
+                <g transform="translate(362, 13)">
+                    <path d="M0 0 H96 V40 L80 30 L64 40 L48 30 L32 40 L16 30 L0 40 Z" fill="#DC2638" stroke="#FFEAA8" stroke-width="1.3"/>
+                    <text x="48" y="22" text-anchor="middle" font-family="'Cinzel', serif" font-weight="800" font-size="11" fill="#FFFFFF">✦</text>
+                </g>
+                <g transform="translate(478, 10)">
+                    <path d="M0 0 H96 V40 L80 30 L64 40 L48 30 L32 40 L16 30 L0 40 Z" fill="#FFFDF7" stroke="#F3D27A" stroke-width="1.3"/>
+                    <text x="48" y="22" text-anchor="middle" font-family="'Cinzel', serif" font-weight="800" font-size="10" fill="#B91527">XV</text>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         CONTENEDOR PRINCIPAL
+         ========================================================================= -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pt-2 pb-20">
+
+        <!-- Cabecera Sombrero Charro Rojo Terciopelo — Sharon XV -->
+        <header class="text-center mb-6">
+            <div class="w-36 sm:w-44 mx-auto mb-1 animate-float-regal">
+                <svg viewBox="0 0 260 116" class="w-full h-auto overflow-visible drop-shadow-[0_12px_18px_rgba(0,0,0,0.65)]">
+                    <defs>
+                        <linearGradient id="topHatRed" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#E11D38"/>
+                            <stop offset="65%" stop-color="#9E0E20"/>
+                            <stop offset="100%" stop-color="#580510"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M92 68 L106 22 C112 8, 148 8, 154 22 L168 68 Z" fill="url(#topHatRed)" stroke="#F3D27A" stroke-width="2.6"/>
+                    <path d="M103 51 Q130 43 157 51" fill="none" stroke="#FFEAA8" stroke-width="2.3"/>
+                    <circle cx="130" cy="33" r="4.8" fill="#FFFDF2"/>
+                    <path d="M16 70 C10 48, 46 50, 76 64 C108 74, 152 74, 184 64 C214 50, 250 48, 244 70 C236 98, 182 106, 130 106 C78 106, 24 98, 16 70 Z"
+                          fill="url(#topHatRed)" stroke="#F3D27A" stroke-width="3.2"/>
+                    <path d="M30 73 C64 92, 196 92, 230 73" fill="none" stroke="#FFEAA8" stroke-width="2.2" stroke-dasharray="9 4 2 4" stroke-linecap="round"/>
+                    <path d="M44 82 C82 98, 178 98, 216 82" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="charra-badge mb-1">
+                <span class="font-cinzel text-[10px] tracking-[0.28em] uppercase font-extrabold text-white">
+                    ✦ Gala Charra • Mis XV Años ✦
+                </span>
+            </div>
+            <h1 class="font-script text-6xl sm:text-7xl white-gold-script leading-none py-1">
+                Sharon
+            </h1>
+            <p class="font-cinzel text-xs tracking-[0.26em] uppercase text-oro-200 font-extrabold">
+                Alcantara Sánchez
+            </p>
+        </header>
+
+        <!-- =========================================================================
+             VISTA A: REVELACIÓN Y VERIFICACIÓN DEL PASE QR OFICIAL
+             Se muestra automáticamente al escanear un QR o abrir con ?invitado=...
+             ========================================================================= -->
+        <section id="qr-reveal-view" class="hidden animate-reveal-pop">
+
+            <!-- Botón de regreso si se abrió desde el panel creador -->
+            <div id="back-to-studio-wrap" class="hidden mb-4 text-center">
+                <button type="button" onclick="switchToHostStudio()"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1C0104] hover:bg-carmesi-800 text-white border-2 border-oro-300 font-cinzel text-[11px] font-extrabold tracking-wider uppercase shadow-lg transition-transform active:scale-95">
+                    ← Volver al Creador / Escáner de Boletos
+                </button>
+            </div>
+
+            <!-- BOLETO VIP CHARRO VERIFICADO -->
+            <div class="charra-velvet-card rounded-[32px] p-6 sm:p-10 relative overflow-hidden text-center">
+                <!-- Muescas laterales tipo boleto VIP -->
+                <div class="absolute top-1/2 -left-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-[#240106] border-r-2 border-oro-300 z-20"></div>
+                <div class="absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-[#240106] border-l-2 border-oro-300 z-20"></div>
+
+                <div class="relative z-10">
+                    <!-- Insignia Esmeralda & Oro de Pase Verificado -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-700 border-2 border-oro-200 text-white text-[11px] font-cinzel font-extrabold tracking-[0.18em] uppercase shadow-lg mb-4">
+                        <span>✓</span>
+                        <span class="text-white">Pase Familiar Verificado</span>
+                    </div>
+
+                    <p class="text-[11px] font-cinzel uppercase tracking-[0.26em] text-oro-200 font-extrabold">
+                        Pase Asignado A
+                    </p>
+                    <h2 id="rev-guest-name" class="font-serif text-3xl sm:text-4xl text-white font-bold mt-1 mb-5 drop-shadow">
+                        Familia Invitada
+                    </h2>
+
+                    <!-- Recuadro Imperial de Boletos Autorizados -->
+                    <div class="max-w-xs mx-auto rounded-2xl bg-gradient-to-r from-[#1E0104] via-carmesi-600 to-[#1E0104] text-white py-4 px-6 border-2 border-oro-300 shadow-xl mb-6">
+                        <span class="block text-[10px] font-cinzel uppercase tracking-[0.26em] text-oro-200 font-extrabold mb-1">
+                            Acceso Autorizado Por
+                        </span>
+                        <div class="flex items-center justify-center gap-2.5">
+                            <span class="text-oro-200 text-lg">✦</span>
+                            <span id="rev-tickets-count" class="font-cinzel text-2xl sm:text-3xl font-extrabold text-white">
+                                2 Boletos
+                            </span>
+                            <span class="text-oro-200 text-lg">✦</span>
+                        </div>
+                    </div>
+
+                    <!-- Código QR Escaneable y Folio SHA-XXXX -->
+                    <div class="inline-flex flex-col items-center">
+                        <div class="relative p-3.5 bg-white rounded-2xl border-2 border-oro-300 shadow-xl">
+                            <span class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-carmesi-600 rounded-tl-md"></span>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-carmesi-600 rounded-tr-md"></span>
+                            <span class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-carmesi-600 rounded-bl-md"></span>
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-carmesi-600 rounded-br-md"></span>
+                            <div id="rev-qr-box" class="w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center"></div>
+                        </div>
+
+                        <p id="rev-folio" class="mt-3 font-mono text-xs font-extrabold tracking-[0.24em] text-oro-200 bg-[#1C0104] border-2 border-oro-300 px-4 py-1 rounded-full">
+                            FOLIO: SHA-0000
+                        </p>
+                    </div>
+
+                    <div class="border-t-2 border-dashed border-oro-300/60 my-6"></div>
+
+                    <!-- Resumen de Misa y Recepción -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-lg mx-auto mb-5">
+                        <div class="velvet-subpanel rounded-2xl p-4">
+                            <p class="text-[10px] font-cinzel uppercase tracking-widest text-oro-200 font-extrabold">⛪ Misa • 4:00 P.M.</p>
+                            <p class="font-serif text-lg font-bold text-white mt-0.5 leading-snug">Parroquia Ntra. Sra. de Guadalupe</p>
+                            <p class="text-[11px] text-oro-100/90 mt-0.5">San Lorenzo Totolinga, Naucalpan</p>
+                        </div>
+                        <div class="velvet-subpanel rounded-2xl p-4">
+                            <p class="text-[10px] font-cinzel uppercase tracking-widest text-oro-200 font-extrabold">🥂 Recepción • 5:00 P.M.</p>
+                            <p class="font-serif text-lg font-bold text-white mt-0.5 leading-snug">Salón Fortaleza</p>
+                            <p class="text-[11px] text-oro-100/90 mt-0.5">Sábado 27 de Febrero de 2027</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-white font-medium mb-6">
+                        <strong class="text-oro-200 font-extrabold">Código de Vestimenta: Formal</strong> • <span class="italic text-oro-100">Colores Rojo y Blanco reservados para la Quinceañera.</span>
+                    </p>
+
+                    <!-- Botones para Abrir Invitación Musical o Descargar PNG -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <a id="rev-open-full-inv" href="https://beatschill742-crypto.github.io/Mis-XV-Sharon-/"
+                            class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-b from-carmesi-500 to-carmesi-700 hover:from-carmesi-600 hover:to-carmesi-800 text-white border-2 border-oro-300 font-cinzel font-extrabold text-xs tracking-[0.16em] uppercase shadow-lg flex items-center justify-center gap-2 transition-transform hover:-translate-y-0.5 active:scale-95 gold-sweep">
+                            <span>✨</span> <span class="text-white">Ver Invitación Musical</span>
+                        </a>
+                        <button type="button" onclick="downloadCurrentPassPNG()"
+                            class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#1C0104] hover:bg-[#340208] text-white border-2 border-oro-300 font-cinzel font-extrabold text-xs tracking-[0.16em] uppercase flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <span>🎫</span> <span class="text-white">Descargar Pase PNG</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             VISTA B: ESTUDIO DE ANFITRIONES (CREAR LINKS Y QR + ESCÁNER DE RECEPCIÓN)
+             Visible al abrir creadorpases.html directamente sin parámetros
+             ========================================================================= -->
+        <section id="host-studio-view" class="hidden">
+
+            <!-- Selector de Pestañas: Crear Boletos vs Escanear QR -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-full bg-[#1C0104]/90 border-2 border-oro-300 backdrop-blur-md mb-6 max-w-md mx-auto shadow-xl">
+                <button type="button" id="tab-btn-create" onclick="selectStudioTab('create')"
+                    class="py-2.5 px-4 rounded-full bg-gradient-to-b from-carmesi-500 to-carmesi-700 text-white border border-oro-200 font-cinzel font-extrabold text-xs tracking-wider uppercase shadow transition-all">
+                    ✨ Crear Boletos
+                </button>
+                <button type="button" id="tab-btn-scan" onclick="selectStudioTab('scan')"
+                    class="py-2.5 px-4 rounded-full text-oro-200 hover:text-white font-cinzel font-bold text-xs tracking-wider uppercase transition-all">
+                    📷 Escanear QR
+                </button>
+            </div>
+
+            <!-- SUB-PESTAÑA 1: CREADOR DE LINKS PERSONALIZADOS Y QR POR FAMILIA -->
+            <div id="studio-panel-create" class="charra-velvet-card rounded-[32px] p-6 sm:p-8 relative overflow-hidden">
+                <div class="relative z-10 text-left space-y-5">
+                    <div class="text-center sm:text-left">
+                        <div class="charra-badge mb-2">
+                            <span class="font-cinzel text-[10px] font-extrabold uppercase tracking-widest text-white">
+                                🌹 Panel Exclusivo Anfitriones • Sharon XV
+                            </span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white drop-shadow">
+                            Generador de Links y Pases con QR
+                        </h2>
+                        <p class="text-xs sm:text-sm text-oro-100 mt-1 leading-relaxed">
+                            Escribe el nombre de la familia o invitado y elige sus boletos para generar su link personalizado de <strong class="text-oro-200">Mis-XV-Sharon-</strong> listo para WhatsApp.
+                        </p>
+                    </div>
+
+                    <!-- 1. Nombre de la Familia o Invitado -->
+                    <div>
+                        <label for="host-guest-input" class="block font-cinzel text-[11px] uppercase tracking-[0.18em] text-oro-200 font-extrabold mb-2">
+                            1. Nombre de la Familia o Invitado
+                        </label>
+                        <input type="text" id="host-guest-input" placeholder="Ej. Familia Sánchez Gómez / Tíos Paredes"
+                            oninput="refreshLiveCreatorPreview()"
+                            class="w-full px-4 py-3.5 rounded-2xl bg-[#1C0104] border-2 border-oro-300 text-white font-semibold placeholder-oro-200/45 text-sm sm:text-base focus:outline-none focus:border-white">
+                    </div>
+
+                    <!-- 2. Número de Boletos Asignados -->
+                    <div>
+                        <label for="host-tickets-input" class="block font-cinzel text-[11px] uppercase tracking-[0.18em] text-oro-200 font-extrabold mb-2">
+                            2. Número de Boletos Asignados
+                        </label>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <button type="button" onclick="setHostTickets(1)" class="px-3.5 py-1.5 rounded-full bg-[#1C0104] hover:bg-carmesi-600 text-white text-xs font-cinzel font-extrabold border border-oro-300 transition-colors">1</button>
+                            <button type="button" onclick="setHostTickets(2)" class="px-3.5 py-1.5 rounded-full bg-[#1C0104] hover:bg-carmesi-600 text-white text-xs font-cinzel font-extrabold border border-oro-300 transition-colors">2</button>
+                            <button type="button" onclick="setHostTickets(3)" class="px-3.5 py-1.5 rounded-full bg-[#1C0104] hover:bg-carmesi-600 text-white text-xs font-cinzel font-extrabold border border-oro-300 transition-colors">3</button>
+                            <button type="button" onclick="setHostTickets(4)" class="px-3.5 py-1.5 rounded-full bg-[#1C0104] hover:bg-carmesi-600 text-white text-xs font-cinzel font-extrabold border border-oro-300 transition-colors">4</button>
+                            <button type="button" onclick="setHostTickets(5)" class="px-3.5 py-1.5 rounded-full bg-[#1C0104] hover:bg-carmesi-600 text-white text-xs font-cinzel font-extrabold border border-oro-300 transition-colors">5</button>
+                            <button type="button" onclick="setHostTickets(6)" class="px-3.5 py-1.5 rounded-full bg-[#1C0104] hover:bg-carmesi-600 text-white text-xs font-cinzel font-extrabold border border-oro-300 transition-colors">6</button>
+                            <button type="button" onclick="setHostTickets(8)" class="px-3.5 py-1.5 rounded-full bg-[#1C0104] hover:bg-carmesi-600 text-white text-xs font-cinzel font-extrabold border border-oro-300 transition-colors">8</button>
+                            <button type="button" onclick="setHostTickets(10)" class="px-3.5 py-1.5 rounded-full bg-[#1C0104] hover:bg-carmesi-600 text-white text-xs font-cinzel font-extrabold border border-oro-300 transition-colors">10</button>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="deltaHostTickets(-1)" class="w-12 h-12 rounded-2xl bg-[#1C0104] border-2 border-oro-300 text-white font-bold text-xl hover:bg-carmesi-700 active:scale-95 transition-all">−</button>
+                            <input type="number" id="host-tickets-input" min="1" max="99" value="2" oninput="refreshLiveCreatorPreview()"
+                                class="w-24 text-center px-3 py-3 rounded-2xl bg-[#1C0104] border-2 border-oro-300 text-white font-cinzel font-extrabold text-2xl focus:outline-none focus:border-white">
+                            <button type="button" onclick="deltaHostTickets(1)" class="w-12 h-12 rounded-2xl bg-[#1C0104] border-2 border-oro-300 text-white font-bold text-xl hover:bg-carmesi-700 active:scale-95 transition-all">+</button>
+                            <span class="text-xs font-cinzel font-extrabold text-oro-200 uppercase tracking-wider">Boletos</span>
+                        </div>
+                    </div>
+
+                    <!-- Vista Previa Instantánea del Pase + QR + Link Generado -->
+                    <div class="velvet-subpanel rounded-2xl p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="text-center sm:text-left min-w-0">
+                                <p class="text-[10px] font-cinzel uppercase tracking-[0.24em] text-oro-200 font-extrabold">
+                                    Vista Previa de Pase + QR
+                                </p>
+                                <p id="live-guest-label" class="font-serif text-2xl font-bold text-white mt-0.5 truncate">
+                                    Escribe la familia arriba
+                                </p>
+                                <p id="live-tickets-label" class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-carmesi-600 border border-oro-200 text-white font-cinzel text-xs font-extrabold uppercase tracking-wider">
+                                    ✦ 2 Boletos Asignados
+                                </p>
+                                <p id="live-folio-label" class="text-[11px] font-mono font-bold tracking-widest text-oro-200 mt-2">
+                                    FOLIO: SHA-0000
+                                </p>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border-2 border-oro-300 shrink-0 shadow-lg">
+                                <div id="live-qr-preview" class="w-24 h-24 flex items-center justify-center"></div>
+                            </div>
+                        </div>
+
+                        <!-- Muestra del enlace oficial hacia Mis-XV-Sharon- -->
+                        <div class="pt-2 border-t border-oro-300/30">
+                            <span class="block text-[10px] font-cinzel uppercase tracking-widest text-oro-200 font-bold mb-1">
+                                Link Personalizado de la Invitación:
+                            </span>
+                            <p id="live-url-preview" class="font-mono text-[11px] text-white/95 bg-[#140003] px-3 py-2 rounded-xl border border-oro-300/45 break-all select-all">
+                                https://beatschill742-crypto.github.io/Mis-XV-Sharon-/
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botones Principales de Envío -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="sendCreatedInvitationWhatsApp()"
+                            class="w-full py-3.5 px-5 rounded-full bg-[#1f8b4c] hover:bg-[#19733e] text-white border-2 border-oro-200 font-cinzel font-extrabold text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <span>📲</span> <span class="text-white">Enviar por WhatsApp</span>
+                        </button>
+                        <button type="button" onclick="copyCreatedInvitationLink()"
+                            class="w-full py-3.5 px-5 rounded-full bg-gradient-to-b from-carmesi-500 to-carmesi-700 hover:from-carmesi-600 hover:to-carmesi-800 text-white border-2 border-oro-300 font-cinzel font-extrabold text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95 gold-sweep">
+                            <span>📋</span> <span class="text-white">Copiar Link Invitación</span>
+                        </button>
+                    </div>
+
+                    <!-- Botones Secundarios: Revelar Pase QR, Descargar PNG y Abrir Invitación -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="revealPassPreviewCard()"
+                            class="w-full py-3 px-3 rounded-full bg-[#1C0104] hover:bg-[#340208] text-white font-cinzel font-extrabold text-[11px] uppercase tracking-wider border border-oro-300 flex items-center justify-center gap-1.5">
+                            <span>👁️</span> <span class="text-white">Ver Pase QR</span>
+                        </button>
+                        <button type="button" onclick="downloadCreatorPreviewPNG()"
+                            class="w-full py-3 px-3 rounded-full bg-[#1C0104] hover:bg-[#340208] text-white font-cinzel font-extrabold text-[11px] uppercase tracking-wider border border-oro-300 flex items-center justify-center gap-1.5">
+                            <span>🎫</span> <span class="text-white">Bajar PNG</span>
+                        </button>
+                        <a id="open-inv-tab-btn" href="https://beatschill742-crypto.github.io/Mis-XV-Sharon-/" target="_blank" rel="noopener noreferrer"
+                            class="w-full py-3 px-3 rounded-full bg-[#1C0104] hover:bg-[#340208] text-white font-cinzel font-extrabold text-[11px] uppercase tracking-wider border border-oro-300 flex items-center justify-center gap-1.5 text-center">
+                            <span>↗</span> <span class="text-white">Abrir Link</span>
+                        </a>
+                    </div>
+
+                    <!-- Lista e Historial de Familias y Boletos Creados -->
+                    <div class="pt-5 border-t border-oro-300/45">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-white">Familias y Boletos Creados</h3>
+                                <p class="text-[11px] text-oro-100">Conteo automático guardado en este dispositivo</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="copyAllHistoryList()"
+                                    class="px-3 py-1 rounded-full bg-[#1C0104] hover:bg-carmesi-700 text-oro-200 border border-oro-300 text-[10px] font-cinzel font-extrabold uppercase tracking-wider">
+                                    📋 Copiar Lista
+                                </button>
+                                <span class="px-3.5 py-1 rounded-full bg-carmesi-700 border border-oro-200 text-white text-xs font-cinzel font-extrabold">
+                                    Total: <span id="studio-total-count">0</span> boletos
+                                </span>
+                            </div>
+                        </div>
+                        <div id="studio-history-container" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-PESTAÑA 2: ESCÁNER DE CÁMARA PARA VERIFICAR QR EN SALÓN FORTALEZA -->
+            <div id="studio-panel-scan" class="hidden charra-velvet-card rounded-[32px] p-6 sm:p-8 relative overflow-hidden text-center">
+                <div class="relative z-10">
+                    <div class="charra-badge mb-2">
+                        <span class="font-cinzel text-[10px] font-extrabold uppercase tracking-widest text-white">
+                            🥂 Recepción • Salón Fortaleza
+                        </span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+                        Lector y Verificador de QR
+                    </h2>
+                    <p class="text-xs sm:text-sm text-oro-100 max-w-md mx-auto mb-5 leading-relaxed">
+                        Apunta la cámara al código QR del invitado para verificar al instante su pase oficial, folio <strong class="text-oro-200">SHA-XXXX</strong> y número de boletos asignados.
+                    </p>
+
+                    <!-- Visor de Cámara -->
+                    <div id="scanner-video-wrap" class="hidden relative max-w-xs mx-auto mb-5 rounded-2xl overflow-hidden border-4 border-oro-300 shadow-2xl bg-black aspect-square">
+                        <video id="qr-video" class="w-full h-full object-cover" playsinline muted></video>
+                        <div class="absolute inset-8 border-2 border-oro-200 rounded-2xl pointer-events-none shadow-[0_0_0_9999px_rgba(33,1,5,0.48)]"></div>
+                    </div>
+                    <canvas id="qr-scan-canvas" class="hidden"></canvas>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button type="button" id="btn-start-cam" onclick="startCameraScanner()"
+                            class="px-7 py-3.5 rounded-full bg-gradient-to-b from-carmesi-500 to-carmesi-700 hover:from-carmesi-600 hover:to-carmesi-800 text-white border-2 border-oro-300 font-cinzel font-extrabold text-xs tracking-[0.18em] uppercase shadow-lg gold-sweep">
+                            📷 Activar Cámara Escáner
+                        </button>
+                        <button type="button" id="btn-stop-cam" onclick="stopCameraScanner()"
+                            class="hidden px-6 py-3.5 rounded-full bg-[#1C0104] text-white font-cinzel font-extrabold text-xs tracking-[0.18em] uppercase border-2 border-oro-300">
+                            Detener Cámara
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Pie de página Gala Charra -->
+        <footer class="pt-8 text-center">
+            <p class="font-cinzel text-[10px] tracking-[0.3em] uppercase text-oro-200 font-extrabold">
+                ✦ Sharon Alcantara Sánchez • 27.02.2027 ✦
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- =========================================================================
+         JAVASCRIPT: REVELACIÓN QR, CREADOR DE LINKS (Mis-XV-Sharon-), PNG Y ESCÁNER
+         ========================================================================= -->
+    <script>
+        // Enlace oficial de producción en GitHub Pages
+        const SHARON_REPO_BASE = 'https://beatschill742-crypto.github.io/Mis-XV-Sharon-/';
+        const STORAGE_KEY = 'sharon_xv_charra_pases_v1';
+
+        let activePassData = {
+            guest: 'Familia Invitada',
+            tickets: 2,
+            ticketsLabel: '2 Boletos Válidos',
+            folio: 'SHA-2702',
+            passRevealUrl: '',
+            fullInvitationUrl: ''
+        };
+
+        // 1. Notificaciones Toast y Portapapeles (sin alert ni confirm)
+        let toastTimer = null;
+        function notify(text) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-msg');
+            if (!box || !msg) return;
+            msg.textContent = text;
+            box.classList.remove('opacity-0', '-translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-4');
+            }, 2600);
+        }
+
+        function copySafe(str, okMsg) {
+            try {
+                const el = document.createElement('textarea');
+                el.value = str;
+                el.setAttribute('readonly', '');
+                el.style.position = 'fixed';
+                el.style.opacity = '0';
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                notify(okMsg || '¡Copiado al portapapeles! ✨');
+            } catch (e) {
+                notify('Mantén presionado el enlace para copiarlo');
+            }
+        }
+
+        // 2. Folio determinista idéntico 1:1 al de index.html (SHA-XXXX)
+        function computeSharonFolio(guestName, ticketsCount) {
+            const seed = `${(guestName || 'Familia').toLowerCase().trim()}|${ticketsCount || 1}`;
+            let hash = 2166136261;
+            for (let i = 0; i < seed.length; i++) {
+                hash ^= seed.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const code = Math.abs(hash % 9000) + 1000;
+            return `SHA-${code}`;
+        }
+
+        // Resuelve siempre hacia el repositorio oficial https://beatschill742-crypto.github.io/Mis-XV-Sharon-/
+        function getBaseRepoUrl() {
+            try {
+                if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
+                    window.location.hostname.endsWith('github.io')) {
+                    return new URL('./', window.location.href).toString();
+                }
+            } catch (e) {}
+            return SHARON_REPO_BASE;
+        }
+
+        function buildInvitationUrl(guest, tickets, customFolio) {
+            const base = getBaseRepoUrl();
+            const folio = customFolio || computeSharonFolio(guest, tickets);
+            try {
+                const u = new URL(base);
+                u.searchParams.set('invitado', guest);
+                u.searchParams.set('boletos', String(tickets));
+                u.searchParams.set('folio', folio);
+                return u.toString();
+            } catch (e) {
+                return `${SHARON_REPO_BASE}?invitado=${encodeURIComponent(guest)}&boletos=${encodeURIComponent(tickets)}&folio=${encodeURIComponent(folio)}`;
+            }
+        }
+
+        function buildRevealQrUrl(guest, tickets, folio) {
+            const base = getBaseRepoUrl();
+            const safeFolio = folio || computeSharonFolio(guest, tickets);
+            try {
+                const u = new URL('creadorpases.html', base);
+                u.searchParams.set('invitado', guest);
+                u.searchParams.set('boletos', String(tickets));
+                u.searchParams.set('folio', safeFolio);
+                return u.toString();
+            } catch (e) {
+                return `${SHARON_REPO_BASE}creadorpases.html?invitado=${encodeURIComponent(guest)}&boletos=${encodeURIComponent(tickets)}&folio=${encodeURIComponent(safeFolio)}`;
+            }
+        }
+
+        function createQrObj(payload) {
+            if (typeof qrcode === 'undefined') return null;
+            try {
+                const level = payload.length > 115 ? 'L' : 'M';
+                const qr = qrcode(0, level);
+                const utf8 = unescape(encodeURIComponent(payload));
+                qr.addData(utf8);
+                qr.make();
+                return qr;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function drawQrSvg(boxEl, payload) {
+            if (!boxEl) return;
+            const qr = createQrObj(payload);
+            if (!qr) {
+                boxEl.innerHTML = `<span class="text-[11px] text-[#4A040C] font-bold px-2 text-center">QR listo</span>`;
+                return;
+            }
+            const n = qr.getModuleCount();
+            const pad = 2;
+            const total = n + pad * 2;
+            let d = '';
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    if (qr.isDark(r, c)) d += `M${c + pad},${r + pad}h1v1h-1z`;
+                }
+            }
+            boxEl.innerHTML = `
+                <svg viewBox="0 0 ${total} ${total}" class="w-full h-full block" shape-rendering="crispEdges">
+                    <rect width="${total}" height="${total}" fill="#FFFFFF"/>
+                    <path d="${d}" fill="#4A040C"/>
+                </svg>
+            `;
+        }
+
+        // 3. Mostrar Tarjeta de Revelación QR Verificada
+        function showPassRevealCard(guest, rawTickets, customFolio, fromStudio) {
+            stopCameraScanner();
+            const cleanGuest = (guest || 'Familia Invitada').trim();
+            const count = Math.max(1, parseInt(rawTickets, 10) || 1);
+            const ticketsLabel = count === 1 ? '1 Boleto Válido' : `${count} Boletos Válidos`;
+            const folio = customFolio || computeSharonFolio(cleanGuest, count);
+            const invUrl = buildInvitationUrl(cleanGuest, count, folio);
+            const qrPayload = buildRevealQrUrl(cleanGuest, count, folio);
+
+            activePassData = {
+                guest: cleanGuest,
+                tickets: count,
+                ticketsLabel,
+                folio,
+                passRevealUrl: qrPayload,
+                fullInvitationUrl: invUrl
+            };
+
+            document.getElementById('rev-guest-name').textContent = cleanGuest;
+            document.getElementById('rev-tickets-count').textContent = ticketsLabel;
+            document.getElementById('rev-folio').textContent = `FOLIO: ${folio}`;
+            document.getElementById('rev-open-full-inv').href = invUrl;
+            drawQrSvg(document.getElementById('rev-qr-box'), qrPayload);
+
+            document.getElementById('host-studio-view').classList.add('hidden');
+            document.getElementById('qr-reveal-view').classList.remove('hidden');
+
+            const backWrap = document.getElementById('back-to-studio-wrap');
+            if (fromStudio) backWrap.classList.remove('hidden');
+            else backWrap.classList.add('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchToHostStudio() {
+            document.getElementById('qr-reveal-view').classList.add('hidden');
+            document.getElementById('host-studio-view').classList.remove('hidden');
+            refreshLiveCreatorPreview();
+            renderStudioHistory();
+        }
+
+        function selectStudioTab(tab) {
+            const btnCreate = document.getElementById('tab-btn-create');
+            const btnScan = document.getElementById('tab-btn-scan');
+            const panelCreate = document.getElementById('studio-panel-create');
+            const panelScan = document.getElementById('studio-panel-scan');
+
+            const activeCls = 'py-2.5 px-4 rounded-full bg-gradient-to-b from-carmesi-500 to-carmesi-700 text-white border border-oro-200 font-cinzel font-extrabold text-xs tracking-wider uppercase shadow transition-all';
+            const idleCls = 'py-2.5 px-4 rounded-full text-oro-200 hover:text-white font-cinzel font-bold text-xs tracking-wider uppercase transition-all';
+
+            if (tab === 'scan') {
+                panelCreate.classList.add('hidden');
+                panelScan.classList.remove('hidden');
+                btnScan.className = activeCls;
+                btnCreate.className = idleCls;
+            } else {
+                stopCameraScanner();
+                panelScan.classList.add('hidden');
+                panelCreate.classList.remove('hidden');
+                btnCreate.className = activeCls;
+                btnScan.className = idleCls;
+            }
+        }
+
+        // 4. Lógica del Creador de Boletos y Links Personalizados
+        function getHostTickets() {
+            const val = parseInt(document.getElementById('host-tickets-input').value, 10);
+            return (!isNaN(val) && val > 0) ? val : 1;
+        }
+
+        function setHostTickets(n) {
+            document.getElementById('host-tickets-input').value = n;
+            refreshLiveCreatorPreview();
+        }
+
+        function deltaHostTickets(d) {
+            document.getElementById('host-tickets-input').value = Math.max(1, getHostTickets() + d);
+            refreshLiveCreatorPreview();
+        }
+
+        function refreshLiveCreatorPreview() {
+            const guestRaw = document.getElementById('host-guest-input').value.trim();
+            const display = guestRaw || 'Familia Invitada';
+            const count = getHostTickets();
+            const label = count === 1 ? '1 Boleto Asignado' : `${count} Boletos Asignados`;
+            const folio = computeSharonFolio(display, count);
+            const invUrl = guestRaw ? buildInvitationUrl(guestRaw, count, folio) : SHARON_REPO_BASE;
+
+            document.getElementById('live-guest-label').textContent = display;
+            document.getElementById('live-tickets-label').textContent = `✦ ${label}`;
+            document.getElementById('live-folio-label').textContent = `FOLIO: ${folio}`;
+            document.getElementById('live-url-preview').textContent = invUrl;
+
+            const qrPayload = buildRevealQrUrl(display, count, folio);
+            drawQrSvg(document.getElementById('live-qr-preview'), qrPayload);
+
+            const openBtn = document.getElementById('open-inv-tab-btn');
+            if (openBtn) {
+                openBtn.href = invUrl;
+            }
+        }
+
+        function requireHostGuest() {
+            const input = document.getElementById('host-guest-input');
+            const val = input.value.trim();
+            if (!val) {
+                notify('Escribe el nombre de la familia o invitado primero 🌹');
+                input.focus();
+                return null;
+            }
+            return val;
+        }
+
+        function storePassRecord(guest, tickets, folio, link) {
+            try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                const idx = list.findIndex(x => (x.guest || '').toLowerCase() === guest.toLowerCase());
+                const item = {
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                    guest,
+                    tickets: Number(tickets),
+                    folio,
+                    link
+                };
+                if (idx >= 0) list[idx] = item;
+                else list.unshift(item);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                renderStudioHistory();
+            } catch (e) {}
+        }
+
+        function removePassRecord(id) {
+            try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter(x => x.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                renderStudioHistory();
+                notify('Pase eliminado de la lista');
+            } catch (e) {}
+        }
+
+        function copyCreatedInvitationLink() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const folio = computeSharonFolio(guest, tickets);
+            const link = buildInvitationUrl(guest, tickets, folio);
+            storePassRecord(guest, tickets, folio, link);
+            copySafe(link, '¡Link personalizado con QR copiado! 🌹');
+        }
+
+        function buildSharonWhatsAppText(guest, tickets, link) {
+            const tLabel = tickets === 1 ? '1 boleto reservado con QR' : `${tickets} boletos reservados con QR`;
+            return `🌹✨ ¡Hola *${guest}*! Con mucha alegría y orgullo les compartimos su invitación digital y pase oficial a los XV Años de *Sharon Alcantara Sánchez* (${tLabel}):\n\n${link}`;
+        }
+
+        function sendCreatedInvitationWhatsApp() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const folio = computeSharonFolio(guest, tickets);
+            const link = buildInvitationUrl(guest, tickets, folio);
+            storePassRecord(guest, tickets, folio, link);
+            const msg = buildSharonWhatsAppText(guest, tickets, link);
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function resendRecordWhatsApp(encName, tickets, encLink) {
+            const guest = decodeURIComponent(encName);
+            const link = decodeURIComponent(encLink);
+            const msg = buildSharonWhatsAppText(guest, tickets, link);
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function revealPassPreviewCard() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const folio = computeSharonFolio(guest, tickets);
+            const link = buildInvitationUrl(guest, tickets, folio);
+            storePassRecord(guest, tickets, folio, link);
+            showPassRevealCard(guest, tickets, folio, true);
+        }
+
+        function downloadCreatorPreviewPNG() {
+            const guest = requireHostGuest();
+            if (!guest) return;
+            const tickets = getHostTickets();
+            const folio = computeSharonFolio(guest, tickets);
+            const link = buildInvitationUrl(guest, tickets, folio);
+            storePassRecord(guest, tickets, folio, link);
+
+            activePassData = {
+                guest,
+                tickets,
+                ticketsLabel: tickets === 1 ? '1 Boleto Asignado' : `${tickets} Boletos Asignados`,
+                folio,
+                passRevealUrl: buildRevealQrUrl(guest, tickets, folio),
+                fullInvitationUrl: link
+            };
+            downloadCurrentPassPNG();
+        }
+
+        function copyAllHistoryList() {
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+            if (!list.length) {
+                notify('Aún no hay enlaces creados en la lista');
+                return;
+            }
+            const formatted = list.map((item, idx) => {
+                const tTxt = item.tickets === 1 ? '1 boleto' : `${item.tickets} boletos`;
+                return `${idx + 1}. ${item.guest} (${tTxt} • ${item.folio || computeSharonFolio(item.guest, item.tickets)})\n${item.link}`;
+            }).join('\n\n');
+            copySafe(formatted, '¡Lista completa de enlaces copiada! 📋');
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function renderStudioHistory() {
+            const box = document.getElementById('studio-history-container');
+            const totalSpan = document.getElementById('studio-total-count');
+            if (!box || !totalSpan) return;
+
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+
+            const sum = list.reduce((a, b) => a + (Number(b.tickets) || 0), 0);
+            totalSpan.textContent = String(sum);
+
+            if (!list.length) {
+                box.innerHTML = `<p class="text-xs italic text-oro-200/80 text-center py-3">Aún no hay familias registradas.</p>`;
+                return;
+            }
+
+            box.innerHTML = list.map(item => {
+                const folio = item.folio || computeSharonFolio(item.guest, item.tickets);
+                const encName = encodeURIComponent(item.guest);
+                const encLink = encodeURIComponent(item.link);
+                const encFolio = encodeURIComponent(folio);
+                const badge = item.tickets === 1 ? '1 boleto' : `${item.tickets} boletos`;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-3.5 rounded-2xl velvet-subpanel">
+                        <div class="min-w-0">
+                            <p class="font-serif font-bold text-base text-white truncate">${escapeHtml(item.guest)}</p>
+                            <span class="text-[11px] font-cinzel font-bold text-oro-200">${badge} • ${escapeHtml(folio)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="showPassRevealCard(decodeURIComponent('${encName}'), ${item.tickets}, decodeURIComponent('${encFolio}'), true)"
+                                class="px-2.5 py-1.5 rounded-xl bg-carmesi-600 border border-oro-300 text-white text-[11px] font-bold">
+                                QR
+                            </button>
+                            <button type="button" onclick="resendRecordWhatsApp('${encName}', ${item.tickets}, '${encLink}')"
+                                class="px-2.5 py-1.5 rounded-xl bg-[#1f8b4c] text-white text-[11px] font-bold">
+                                WhatsApp
+                            </button>
+                            <button type="button" onclick="copySafe(decodeURIComponent('${encLink}'), '¡Link copiado! ✨')"
+                                class="px-2.5 py-1.5 rounded-xl bg-[#1C0104] border border-oro-300 text-oro-200 text-[11px] font-bold">
+                                Copiar
+                            </button>
+                            <button type="button" onclick="removePassRecord('${item.id}')"
+                                class="w-7 h-7 rounded-xl bg-[#1C0104] hover:bg-carmesi-700 border border-oro-300/60 text-white text-xs font-bold">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 5. Descargar Boleto PNG en Alta Resolución (Terciopelo Carmesí, Blanco Puro y Oro 24K)
+        function downloadCurrentPassPNG() {
+            try {
+                const cnv = document.createElement('canvas');
+                cnv.width = 900;
+                cnv.height = 1320;
+                const c = cnv.getContext('2d');
+
+                const bg = c.createLinearGradient(0, 0, 0, cnv.height);
+                bg.addColorStop(0, '#1E0104');
+                bg.addColorStop(0.5, '#4A040C');
+                bg.addColorStop(1, '#1E0104');
+                c.fillStyle = bg;
+                c.fillRect(0, 0, cnv.width, cnv.height);
+
+                const rx = 70, ry = 65, rw = 760, rh = 1190, rad = 38;
+                const cardGrad = c.createLinearGradient(rx, ry, rx, ry + rh);
+                cardGrad.addColorStop(0, '#720918');
+                cardGrad.addColorStop(0.55, '#3E030B');
+                cardGrad.addColorStop(1, '#240105');
+                c.fillStyle = cardGrad;
+                c.strokeStyle = '#F3D27A';
+                c.lineWidth = 6;
+                c.beginPath();
+                c.moveTo(rx + rad, ry);
+                c.arcTo(rx + rw, ry, rx + rw, ry + rh, rad);
+                c.arcTo(rx + rw, ry + rh, rx, ry + rh, rad);
+                c.arcTo(rx, ry + rh, rx, ry, rad);
+                c.arcTo(rx, ry, rx + rw, ry, rad);
+                c.closePath();
+                c.fill();
+                c.stroke();
+
+                c.strokeStyle = 'rgba(255, 234, 168, 0.55)';
+                c.lineWidth = 2;
+                c.strokeRect(92, 87, 716, 1146);
+
+                c.textAlign = 'center';
+                c.fillStyle = '#FFEAA8';
+                c.font = 'bold 21px "Cinzel", Georgia, serif';
+                c.fillText('✦ PASE OFICIAL VERIFICADO • GALA CHARRA XV ✦', 450, 155);
+
+                c.fillStyle = '#FFFFFF';
+                c.font = '108px "Alex Brush", Georgia, serif';
+                c.fillText('Sharon', 450, 262);
+
+                c.fillStyle = '#FFFDF2';
+                c.font = 'bold 22px "Cinzel", Georgia, serif';
+                c.fillText('ALCANTARA SÁNCHEZ', 450, 302);
+
+                c.fillStyle = '#FFEAA8';
+                c.font = 'bold 18px "Montserrat", sans-serif';
+                c.fillText('FAMILIA / INVITADO:', 450, 368);
+
+                c.fillStyle = '#FFFFFF';
+                c.font = 'bold 46px "Cormorant Garamond", Georgia, serif';
+                const safeName = activePassData.guest.length > 30
+                    ? activePassData.guest.slice(0, 29) + '…'
+                    : activePassData.guest;
+                c.fillText(safeName, 450, 422);
+
+                c.fillStyle = '#9E0E20';
+                c.fillRect(225, 456, 450, 64);
+                c.strokeStyle = '#FFEAA8';
+                c.lineWidth = 2.5;
+                c.strokeRect(225, 456, 450, 64);
+
+                c.fillStyle = '#FFFFFF';
+                c.font = 'bold 24px "Cinzel", Georgia, serif';
+                c.fillText(`✦ ${activePassData.ticketsLabel.toUpperCase()} ✦`, 450, 497);
+
+                const qr = createQrObj(activePassData.passRevealUrl);
+                if (qr) {
+                    const count = qr.getModuleCount();
+                    const cell = Math.floor(350 / count);
+                    const qSize = cell * count;
+                    const sx = Math.floor((cnv.width - qSize) / 2);
+                    const sy = 572;
+
+                    c.fillStyle = '#FFFFFF';
+                    c.strokeStyle = '#F3D27A';
+                    c.lineWidth = 4;
+                    c.fillRect(sx - 20, sy - 20, qSize + 40, qSize + 40);
+                    c.strokeRect(sx - 20, sy - 20, qSize + 40, qSize + 40);
+
+                    c.fillStyle = '#4A040C';
+                    for (let r = 0; r < count; r++) {
+                        for (let col = 0; col < count; col++) {
+                            if (qr.isDark(r, col)) {
+                                c.fillRect(sx + col * cell, sy + r * cell, cell, cell);
+                            }
+                        }
+                    }
+                }
+
+                c.fillStyle = '#FFEAA8';
+                c.font = 'bold 25px monospace';
+                c.fillText(`FOLIO: ${activePassData.folio}`, 450, 1005);
+
+                c.fillStyle = '#FFFFFF';
+                c.font = 'bold 25px "Montserrat", sans-serif';
+                c.fillText('Sábado 27 de Febrero de 2027', 450, 1068);
+                c.fillStyle = '#FFFDF2';
+                c.font = '600 21px "Montserrat", sans-serif';
+                c.fillText('Misa 4:00 PM • Parroquia Ntra. Sra. de Guadalupe', 450, 1108);
+                c.fillText('Recepción 5:00 PM • Salón Fortaleza, Naucalpan', 450, 1144);
+
+                const a = document.createElement('a');
+                a.download = `Pase_QR_Sharon_${activePassData.guest.replace(/[^a-z0-9áéíóúñ]+/gi, '_')}.png`;
+                a.href = cnv.toDataURL('image/png');
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                notify('¡Boleto oficial con QR descargado! 🎫');
+            } catch (e) {
+                notify('Puedes tomar captura de pantalla a tu pase ✨');
+            }
+        }
+
+        // 6. Escáner de Cámara en Vivo para Salón Fortaleza
+        let mediaStream = null;
+        let scanAnimId = null;
+
+        function parseScannedContent(rawText) {
+            try {
+                if (rawText.startsWith('http://') || rawText.startsWith('https://')) {
+                    const u = new URL(rawText);
+                    const inv = u.searchParams.get('invitado');
+                    const bol = u.searchParams.get('boletos') || u.searchParams.get('pases') || '1';
+                    const fol = u.searchParams.get('folio');
+                    if (inv) {
+                        showPassRevealCard(inv, bol, fol, true);
+                        notify('¡Código QR verificado con éxito! ✓');
+                        return true;
+                    }
+                }
+                if (rawText.includes('SHARON') || rawText.includes('SHA-')) {
+                    const gMatch = rawText.match(/(?:Familia|Invitado):\s*(.+)/i);
+                    const bMatch = rawText.match(/(\d+)/);
+                    const fMatch = rawText.match(/SHA-\d+/i);
+                    const guest = gMatch ? gMatch[1].trim() : 'Familia Verificada';
+                    const bol = bMatch ? bMatch[1] : '1';
+                    const fol = fMatch ? fMatch[0].toUpperCase() : null;
+                    showPassRevealCard(guest, bol, fol, true);
+                    notify('¡Código QR verificado con éxito! ✓');
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        async function startCameraScanner() {
+            const wrap = document.getElementById('scanner-video-wrap');
+            const video = document.getElementById('qr-video');
+            const btnStart = document.getElementById('btn-start-cam');
+            const btnStop = document.getElementById('btn-stop-cam');
+
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'environment' }
+                });
+                video.srcObject = mediaStream;
+                await video.play();
+
+                wrap.classList.remove('hidden');
+                btnStart.classList.add('hidden');
+                btnStop.classList.remove('hidden');
+                scanFrameLoop();
+            } catch (err) {
+                notify('Permite el acceso a la cámara o escanea con la cámara de tu celular');
+            }
+        }
+
+        function stopCameraScanner() {
+            if (scanAnimId) {
+                cancelAnimationFrame(scanAnimId);
+                scanAnimId = null;
+            }
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(t => t.stop());
+                mediaStream = null;
+            }
+            const wrap = document.getElementById('scanner-video-wrap');
+            const btnStart = document.getElementById('btn-start-cam');
+            const btnStop = document.getElementById('btn-stop-cam');
+            if (wrap) wrap.classList.add('hidden');
+            if (btnStart) btnStart.classList.remove('hidden');
+            if (btnStop) btnStop.classList.add('hidden');
+        }
+
+        function scanFrameLoop() {
+            const video = document.getElementById('qr-video');
+            const cnv = document.getElementById('qr-scan-canvas');
+            if (!mediaStream || !video) return;
+
+            if (video.readyState === video.HAVE_ENOUGH_DATA && typeof jsQR !== 'undefined') {
+                cnv.width = video.videoWidth;
+                cnv.height = video.videoHeight;
+                const c = cnv.getContext('2d');
+                c.drawImage(video, 0, 0, cnv.width, cnv.height);
+                const img = c.getImageData(0, 0, cnv.width, cnv.height);
+                const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+                if (code && code.data) {
+                    if (parseScannedContent(code.data)) return;
+                }
+            }
+            scanAnimId = requestAnimationFrame(scanFrameLoop);
+        }
+
+        // 7. Inicialización inteligente según parámetros de URL
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const invitado = params.get('invitado');
+            const boletos = params.get('boletos') || params.get('pases') || '1';
+            const folio = params.get('folio');
+
+            if (invitado && invitado.trim() !== '') {
+                showPassRevealCard(invitado, boletos, folio, false);
+            } else {
+                switchToHostStudio();
+            }
+        });
+
+        // 8. Pétalos de Rosa Roja y Polvo de Oro Charro a 60FPS
+        const pCanvas = document.getElementById('petals-bg-canvas');
+        const pCtx = pCanvas ? pCanvas.getContext('2d') : null;
+        let petals = [];
+
+        function resizeBg() {
+            if (!pCanvas) return;
+            pCanvas.width = Math.max(1, window.innerWidth);
+            pCanvas.height = Math.max(1, window.innerHeight);
+        }
+        window.addEventListener('resize', resizeBg, { passive: true });
+        resizeBg();
+
+        if (pCanvas) {
+            for (let i = 0; i < 24; i++) {
+                petals.push({
+                    x: Math.random() * pCanvas.width,
+                    y: Math.random() * pCanvas.height,
+                    vy: Math.random() * 0.75 + 0.4,
+                    size: Math.random() * 5.5 + 4.5,
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.025,
+                    phase: Math.random() * Math.PI * 2,
+                    gold: i % 3 === 0
+                });
+            }
+        }
+
+        function animatePetals() {
+            if (!pCanvas || !pCtx) return;
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            for (let i = 0; i < petals.length; i++) {
+                const p = petals[i];
+                p.phase += 0.02;
+                p.x += Math.sin(p.phase) * 0.4;
+                p.y += p.vy;
+                p.rot += p.vRot;
+                if (p.y > pCanvas.height + 20) {
+                    p.y = -20;
+                    p.x = Math.random() * pCanvas.width;
+                }
+
+                if (p.gold) {
+                    pCtx.globalAlpha = 0.35 + 0.4 * Math.abs(Math.sin(p.phase));
+                    pCtx.fillStyle = '#FFEAA8';
+                    pCtx.beginPath();
+                    pCtx.arc(p.x, p.y, p.size * 0.28, 0, Math.PI * 2);
+                    pCtx.fill();
+                } else {
+                    pCtx.save();
+                    pCtx.translate(p.x, p.y);
+                    pCtx.rotate(p.rot);
+                    pCtx.globalAlpha = 0.78;
+                    pCtx.fillStyle = '#E11D38';
+                    pCtx.beginPath();
+                    pCtx.moveTo(0, -p.size);
+                    pCtx.bezierCurveTo(p.size * 0.9, -p.size * 0.6, p.size * 0.8, p.size * 0.7, 0, p.size);
+                    pCtx.bezierCurveTo(-p.size * 0.8, p.size * 0.7, -p.size * 0.9, -p.size * 0.6, 0, -p.size);
+                    pCtx.fill();
+                    pCtx.restore();
+                }
+            }
+            pCtx.globalAlpha = 1;
+            requestAnimationFrame(animatePetals);
+        }
+        requestAnimationFrame(animatePetals);
+    </script>
+</body>
+</html>
