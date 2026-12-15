@@ -8,6 +8,7 @@
 
     <!-- Metadatos Open Graph para compartir en WhatsApp -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://beatschill742-crypto.github.io/Mis-XV-Sharon-/">
     <meta property="og:title" content="✦ Mis XV Años • Sharon Alcantara Sánchez ✦">
     <meta property="og:description" content="Gala Charra • Sábado 27 de Febrero de 2027 • Misa 4:00 PM | Recepción 5:00 PM en Salón Fortaleza.">
     <meta property="og:image" content="https://placehold.co/1200x630/4A040C/FFE8A3.png?text=%E2%9C%A6+Mis+XV+A%C3%B1os+%E2%80%A2+Sharon+%E2%9C%A6">
@@ -1214,10 +1215,11 @@
          MOTOR INTERACTIVO JAVASCRIPT (60FPS, CERO ERRORES, CERO ALERT())
          ========================================================================= -->
     <script>
-        // URL de Google Apps Script para Confirmaciones (se conecta al final junto con el creador de QR)
-        const SHARON_RSVP_SCRIPT_URL = '';
+        // URL oficial de Google Apps Script conectada al Excel de Confirmaciones de Sharon
+        const SHARON_RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxGUYjGDB2jwlYjhdwQGXvM8CpS10vsPD2qbXH15PrR_82R6-XheLlU4E8mOII-S-I/exec';
+        const SHARON_REPO_BASE = 'https://beatschill742-crypto.github.io/Mis-XV-Sharon-/';
         const QR_VERIFIER_FILE = 'creadorpases.html';
-        const SHARON_RSVP_STORAGE = 'sharon_xv_charra_rsvp_v1';
+        const SHARON_RSVP_STORAGE = 'sharon_xv_charra_rsvp_v2';
 
         // --------------------------------------------------
         // 1. NOTIFICACIONES TOAST Y COPIADO AL PORTAPAPELES
@@ -2215,16 +2217,17 @@
 
         function buildVerifierUrl(guestName, ticketsCount, folio) {
             try {
-                const proto = window.location.protocol;
-                if (proto === 'http:' || proto === 'https:' || proto === 'file:') {
-                    const u = new URL(QR_VERIFIER_FILE, window.location.href);
-                    u.searchParams.set('invitado', guestName);
-                    u.searchParams.set('boletos', String(ticketsCount));
-                    u.searchParams.set('folio', folio);
-                    return u.toString();
-                }
+                const base = ((window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
+                    window.location.hostname.endsWith('github.io'))
+                    ? new URL('./', window.location.href).toString()
+                    : SHARON_REPO_BASE;
+                const u = new URL(QR_VERIFIER_FILE, base);
+                u.searchParams.set('invitado', guestName);
+                u.searchParams.set('boletos', String(ticketsCount));
+                u.searchParams.set('folio', folio);
+                return u.toString();
             } catch (e) {}
-            return `${QR_VERIFIER_FILE}?invitado=${encodeURIComponent(guestName)}&boletos=${encodeURIComponent(ticketsCount)}&folio=${encodeURIComponent(folio)}`;
+            return `${SHARON_REPO_BASE}${QR_VERIFIER_FILE}?invitado=${encodeURIComponent(guestName)}&boletos=${encodeURIComponent(ticketsCount)}&folio=${encodeURIComponent(folio)}`;
         }
 
         function createQrMatrix(payload) {
@@ -2514,7 +2517,11 @@
                     const url = `${SHARON_RSVP_SCRIPT_URL}?Nombre=${encodeURIComponent(nombre)}&Asistencia=${encodeURIComponent(asistencia)}`;
                     try {
                         await fetch(url, { method: 'POST', body: fd, mode: 'no-cors' });
-                    } catch (err) {}
+                    } catch (err) {
+                        try {
+                            await fetch(`${url}&_t=${Date.now()}`, { method: 'GET', mode: 'no-cors' });
+                        } catch (beaconErr) {}
+                    }
                 }
 
                 try {
