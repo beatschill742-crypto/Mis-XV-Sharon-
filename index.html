@@ -341,8 +341,8 @@
         </div>
     </div>
 
-    <!-- Reproductor de Audio (Archivo sharon1) -->
-    <audio id="bg-music" loop preload="auto">
+    <!-- Reproductor de Audio (Archivo sharon1 iniciando en el segundo 26) -->
+    <audio id="bg-music" preload="auto">
         <source src="sharon1.mp3" type="audio/mpeg">
         <source src="Sharon1.mp3" type="audio/mpeg">
         <source src="sharon1.mpeg" type="audio/mpeg">
@@ -1273,12 +1273,45 @@
         }
 
         // --------------------------------------------------
-        // 2. APERTURA DEL PORTÓN CHARRO Y MÚSICA ("sharon1")
+        // 2. APERTURA DEL PORTÓN CHARRO Y MÚSICA ("sharon1" DESDE EL SEGUNDO 26)
         // --------------------------------------------------
         const bgAudio = document.getElementById('bg-music');
         const iconPaused = document.getElementById('music-icon-paused');
         const eqBars = document.getElementById('music-bars');
+        const SHARON_AUDIO_START_SEC = 26;
         let audioStarted = false;
+        let initialSeekApplied = false;
+
+        // Posiciona la pista exactamente en el segundo 26 de forma compatible con iOS Safari y Android
+        function seekSharonAudioToStart() {
+            if (!bgAudio || initialSeekApplied) return;
+            const applySeek = () => {
+                if (initialSeekApplied) return;
+                try {
+                    const targetSec = (isFinite(bgAudio.duration) && bgAudio.duration > 0 && bgAudio.duration <= SHARON_AUDIO_START_SEC)
+                        ? 0
+                        : SHARON_AUDIO_START_SEC;
+                    bgAudio.currentTime = targetSec;
+                    initialSeekApplied = true;
+                } catch (err) {}
+            };
+
+            if (bgAudio.readyState >= 1) {
+                applySeek();
+            } else {
+                bgAudio.addEventListener('loadedmetadata', applySeek, { once: true });
+            }
+        }
+
+        // Al terminar la canción, vuelve a repetirse automáticamente desde el segundo 26
+        if (bgAudio) {
+            bgAudio.addEventListener('ended', () => {
+                try {
+                    bgAudio.currentTime = SHARON_AUDIO_START_SEC;
+                    bgAudio.play().catch(() => {});
+                } catch (e) {}
+            });
+        }
 
         function updateMusicUI(playing) {
             if (!iconPaused || !eqBars) return;
@@ -1330,9 +1363,13 @@
         function startSharonAudio() {
             if (!bgAudio || audioStarted) return;
             try {
+                seekSharonAudioToStart();
                 const p = bgAudio.play();
                 if (p !== undefined) {
                     p.then(() => {
+                        if (!initialSeekApplied && bgAudio.readyState >= 1) {
+                            seekSharonAudioToStart();
+                        }
                         audioStarted = true;
                         updateMusicUI(true);
                     }).catch(() => {
@@ -1346,7 +1383,13 @@
             if (!bgAudio) return;
             try {
                 if (bgAudio.paused) {
+                    if (!audioStarted) {
+                        seekSharonAudioToStart();
+                    }
                     bgAudio.play().then(() => {
+                        if (!audioStarted && !initialSeekApplied && bgAudio.readyState >= 1) {
+                            seekSharonAudioToStart();
+                        }
                         audioStarted = true;
                         updateMusicUI(true);
                     }).catch(() => {
