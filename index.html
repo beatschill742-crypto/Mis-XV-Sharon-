@@ -341,7 +341,7 @@
         </div>
     </div>
 
-    <!-- Reproductor de Audio (Archivo sharon1 iniciando en el segundo 26) -->
+    <!-- Reproductor de Audio (Archivo sharon1 iniciando en el segundo 32) -->
     <audio id="bg-music" preload="auto">
         <source src="sharon1.mp3" type="audio/mpeg">
         <source src="Sharon1.mp3" type="audio/mpeg">
@@ -1273,16 +1273,16 @@
         }
 
         // --------------------------------------------------
-        // 2. APERTURA DEL PORTÓN CHARRO Y MÚSICA ("sharon1" DESDE EL SEGUNDO 26)
+        // 2. APERTURA DEL PORTÓN CHARRO Y MÚSICA ("sharon1" DESDE EL SEGUNDO 32)
         // --------------------------------------------------
         const bgAudio = document.getElementById('bg-music');
         const iconPaused = document.getElementById('music-icon-paused');
         const eqBars = document.getElementById('music-bars');
-        const SHARON_AUDIO_START_SEC = 26;
+        const SHARON_AUDIO_START_SEC = 32;
         let audioStarted = false;
         let initialSeekApplied = false;
 
-        // Posiciona la pista exactamente en el segundo 26 de forma compatible con iOS Safari y Android
+        // Posiciona la pista exactamente en el segundo 32 de forma compatible con iOS Safari y Android
         function seekSharonAudioToStart() {
             if (!bgAudio || initialSeekApplied) return;
             const applySeek = () => {
@@ -1303,7 +1303,7 @@
             }
         }
 
-        // Al terminar la canción, vuelve a repetirse automáticamente desde el segundo 26
+        // Al terminar la canción, vuelve a repetirse automáticamente desde el segundo 32
         if (bgAudio) {
             bgAudio.addEventListener('ended', () => {
                 try {
@@ -1367,9 +1367,11 @@
                 const p = bgAudio.play();
                 if (p !== undefined) {
                     p.then(() => {
-                        if (!initialSeekApplied && bgAudio.readyState >= 1) {
-                            seekSharonAudioToStart();
+                        if (bgAudio.currentTime < SHARON_AUDIO_START_SEC - 1 &&
+                            (!isFinite(bgAudio.duration) || bgAudio.duration > SHARON_AUDIO_START_SEC)) {
+                            try { bgAudio.currentTime = SHARON_AUDIO_START_SEC; } catch (err) {}
                         }
+                        initialSeekApplied = true;
                         audioStarted = true;
                         updateMusicUI(true);
                     }).catch(() => {
@@ -1387,9 +1389,11 @@
                         seekSharonAudioToStart();
                     }
                     bgAudio.play().then(() => {
-                        if (!audioStarted && !initialSeekApplied && bgAudio.readyState >= 1) {
-                            seekSharonAudioToStart();
+                        if (!audioStarted && bgAudio.currentTime < SHARON_AUDIO_START_SEC - 1 &&
+                            (!isFinite(bgAudio.duration) || bgAudio.duration > SHARON_AUDIO_START_SEC)) {
+                            try { bgAudio.currentTime = SHARON_AUDIO_START_SEC; } catch (err) {}
                         }
+                        initialSeekApplied = true;
                         audioStarted = true;
                         updateMusicUI(true);
                     }).catch(() => {
